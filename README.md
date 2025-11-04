@@ -1,7 +1,5 @@
 # Co-Circom Practice
 
-A practical implementation of multi-party computation (MPC) using co-circom for zero-knowledge proof generation.
-
 ## Prerequisites
 
 - Node.js
@@ -25,22 +23,16 @@ npm install
 
 ## Running Tests
 
-### Quick Start
-Run the complete test suite with:
-```bash
-npm test
-```
-
 ### Unit Tests
-Run the unit tests for the signature commitment circuit:
+Runs the circuit test using circom-tester lib
 ```bash
 npm run test:unit
 ```
 
-### Manual Execution
-You can also run the test directly:
+### Quick Start
+Run the co-circom test with bash scripts
 ```bash
-node tests/cocircom.js
+npm test
 ```
 
 ## Test Overview
@@ -74,12 +66,3 @@ Test artifacts are generated in the `testOutput/` directory:
 - `witness/` - Generated witness files
 - `ptau/` - Trusted setup files
 - `proof/` - Generated proof files
-
-## Troubleshooting
-
-If you encounter certificate or path-related errors, ensure:
-1. All certificate files exist in `tests/data/`
-2. All TOML configuration files exist in `tests/configs/`
-3. The test is run from the project root directory
-
-The test includes verification of all certificate and key paths during execution.
