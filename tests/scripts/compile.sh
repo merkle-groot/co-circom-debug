@@ -10,5 +10,5 @@ fi
 echo "Compiling signatureCommitment circuit..."
 mkdir -p "./testOutput/compiledCircuits"
 
-circom src/signatureCommitment.circom --r1cs --output ./testOutput/compiledCircuits
+circom src/signatureCommitment.circom --r1cs --output ./testOutput/compiledCircuits --O2
 echo "Compilation completed successfully!"

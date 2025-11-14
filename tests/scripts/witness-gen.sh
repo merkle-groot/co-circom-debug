@@ -19,13 +19,13 @@ echo "Generating witnesses for all parties..."
 mkdir -p "$WITNESS_DIR"
 
 # Start all three parties in background
-co-circom generate-witness --input "$MERGED_DIR/input.json.0.shared" --circuit "$CIRCUIT_DIR" --protocol REP3 --curve BN254 --config "$CONFIG_DIR/party0.toml" --out "$WITNESS_DIR/witness.wtns.0.shared" &
+co-circom generate-witness -O2 --input "$MERGED_DIR/input.json.0.shared" --circuit "$CIRCUIT_DIR" --protocol REP3 --curve BN254 --config "$CONFIG_DIR/party0.toml" --out "$WITNESS_DIR/witness.wtns.0.shared" &
 PARTY0_PID=$!
 
-co-circom generate-witness --input "$MERGED_DIR/input.json.1.shared" --circuit "$CIRCUIT_DIR" --protocol REP3 --curve BN254 --config "$CONFIG_DIR/party1.toml" --out "$WITNESS_DIR/witness.wtns.1.shared" &
+co-circom generate-witness -O2 --input "$MERGED_DIR/input.json.1.shared" --circuit "$CIRCUIT_DIR" --protocol REP3 --curve BN254 --config "$CONFIG_DIR/party1.toml" --out "$WITNESS_DIR/witness.wtns.1.shared" &
 PARTY1_PID=$!
 
-co-circom generate-witness --input "$MERGED_DIR/input.json.2.shared" --circuit "$CIRCUIT_DIR" --protocol REP3 --curve BN254 --config "$CONFIG_DIR/party2.toml" --out "$WITNESS_DIR/witness.wtns.2.shared" &
+co-circom generate-witness -O2 --input "$MERGED_DIR/input.json.2.shared" --circuit "$CIRCUIT_DIR" --protocol REP3 --curve BN254 --config "$CONFIG_DIR/party2.toml" --out "$WITNESS_DIR/witness.wtns.2.shared" &
 PARTY2_PID=$!
 
 echo "Party 0 PID: $PARTY0_PID"

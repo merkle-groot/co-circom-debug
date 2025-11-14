@@ -30,7 +30,6 @@ template erc20TranscationSignature() {
     signal input amount;
     signal input signatureR[2];
     signal input signatureS;
-    signal output value;
 
     signal input nullifierHash;
     signal input commitment;
@@ -43,9 +42,6 @@ template erc20TranscationSignature() {
     hasher.inputs[2] <== receiver[0];
     hasher.inputs[3] <== receiver[1];
     hasher.inputs[4] <== amount;
-
-    value <== hasher.out;
-    log(hasher.out);
 
     component signatureVerifier = EdDSAPoseidonVerifier();
     signatureVerifier.enabled <== 1;
@@ -67,4 +63,4 @@ template erc20TranscationSignature() {
 
 }   
 
-component main = erc20TranscationSignature();
+component main{public [nullifierHash]} = erc20TranscationSignature();

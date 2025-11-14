@@ -19,13 +19,13 @@ echo "All three parties will run in parallel"
 mkdir -p "$PROOF_DIR"
 
 # Start all three parties in background
-co-circom generate-proof --witness "$WITNESS_DIR/witness.wtns.0.shared" --zkey "$PTAU_DIR/signatureCommitment_final.zkey" --protocol REP3 --config "$CONFIG_DIR/party0.toml" --out "$PROOF_DIR/proof.0.json" groth16 --curve BN254 &
+co-circom generate-proof groth16 --witness "$WITNESS_DIR/witness.wtns.0.shared" --zkey "$PTAU_DIR/signatureCommitment_final.zkey" --protocol REP3 --curve BN254 --config "$CONFIG_DIR/party0.toml" --out "$PROOF_DIR/proof.0.json" --public-input "$OUTPUT_DIR/public_input.json" &
 PARTY0_PID=$!
 
-co-circom generate-proof --witness "$WITNESS_DIR/witness.wtns.1.shared" --zkey "$PTAU_DIR/signatureCommitment_final.zkey" --protocol REP3 --config "$CONFIG_DIR/party1.toml" --out "$PROOF_DIR/proof.1.json" groth16 --curve BN254 &
+co-circom generate-proof groth16 --witness "$WITNESS_DIR/witness.wtns.1.shared" --zkey "$PTAU_DIR/signatureCommitment_final.zkey" --protocol REP3 --curve BN254 --config "$CONFIG_DIR/party1.toml" --out "$PROOF_DIR/proof.1.json" &
 PARTY1_PID=$!
 
-co-circom generate-proof --witness "$WITNESS_DIR/witness.wtns.2.shared" --zkey "$PTAU_DIR/signatureCommitment_final.zkey" --protocol REP3 --config "$CONFIG_DIR/party2.toml" --out "$PROOF_DIR/proof.2.json" groth16 --curve BN254 &
+co-circom generate-proof groth16 --witness "$WITNESS_DIR/witness.wtns.2.shared" --zkey "$PTAU_DIR/signatureCommitment_final.zkey" --protocol REP3 --curve BN254 --config "$CONFIG_DIR/party2.toml" --out "$PROOF_DIR/proof.2.json" &
 PARTY2_PID=$!
 
 echo "Party 0 PID: $PARTY0_PID"
@@ -48,8 +48,8 @@ echo "Party 2 exit code: $PARTY2_EXIT"
 
 # Check if all parties succeeded
 if [ $PARTY0_EXIT -eq 0 ] && [ $PARTY1_EXIT -eq 0 ] && [ $PARTY2_EXIT -eq 0 ]; then
-    echo "✅ Multi-party proof generation successful!"
+    echo "Multi-party proof generation successful!"
 else
-    echo "❌ One or more parties failed!" >&2
+    echo "One or more parties failed!" >&2
     exit 1
 fi
